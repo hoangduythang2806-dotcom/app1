@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         setTimeout(function () {
 
-            window.location.replace('../index-extra.html');
+            window.location.replace('../../index-extra.html');
 
         }, transitionDuration);
 
