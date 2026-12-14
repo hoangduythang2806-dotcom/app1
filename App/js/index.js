@@ -1,19 +1,28 @@
 document.addEventListener('DOMContentLoaded', function () {
 
-    const toast = document.getElementById('toast');
+    const toast =
+        document.getElementById('toast');
 
-    const actionButtons = document.querySelectorAll('[data-action]');
+    const actionButtons =
+        document.querySelectorAll('[data-action]');
 
-    const tabButtons = document.querySelectorAll('[data-tab]');
+    const tabButtons =
+        document.querySelectorAll('[data-tab]');
 
     let toastTimer;
 
 
-    // ========================================
-    // HIỂN THỊ THÔNG BÁO
-    // ========================================
+    /* ========================================
+       HIỂN THỊ THÔNG BÁO
+    ======================================== */
 
     function showToast(message) {
+
+        if (!toast) {
+
+            return;
+
+        }
 
         clearTimeout(toastTimer);
 
@@ -30,15 +39,16 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
 
-    // ========================================
-    // TƯƠNG TÁC ỨNG DỤNG VÀ BANNER
-    // ========================================
+    /* ========================================
+       TƯƠNG TÁC ỨNG DỤNG
+    ======================================== */
 
     actionButtons.forEach(function (button) {
 
         button.addEventListener('click', function () {
 
-            const action = button.dataset.action;
+            const action =
+                button.dataset.action;
 
             showToast('Demo: ' + action);
 
@@ -47,9 +57,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
 
-    // ========================================
-    // THANH ĐIỀU HƯỚNG
-    // ========================================
+    /* ========================================
+       DANH SÁCH TAB
+    ======================================== */
 
     const tabs = {
 
@@ -66,11 +76,16 @@ document.addEventListener('DOMContentLoaded', function () {
     };
 
 
+    /* ========================================
+       THANH ĐIỀU HƯỚNG
+    ======================================== */
+
     tabButtons.forEach(function (button) {
 
         button.addEventListener('click', function () {
 
-            const tab = button.dataset.tab;
+            const tab =
+                button.dataset.tab;
 
 
             if (tab === 'today') {
@@ -88,69 +103,24 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
 
+            if (tab === 'search') {
+
+                window.location.href =
+                    './search.html';
+
+                return;
+
+            }
+
+
             showToast(
 
-                tabs[tab] + ' - Trang chưa xây dựng'
+                (tabs[tab] || tab) +
+                ' - Trang chưa xây dựng'
 
             );
 
         });
-
-    });
-
-});
-tabButtons.forEach(function (button) {
-
-    button.addEventListener('click', function () {
-
-        const tab = button.dataset.tab;
-
-
-        // TAB HÔM NAY
-
-        if (tab === 'today') {
-
-            window.scrollTo({
-
-                top: 0,
-
-                behavior: 'smooth'
-
-            });
-
-            return;
-
-        }
-
-
-        // TAB TÌM KIẾM
-
-        if (tab === 'search') {
-
-            const phone = document.querySelector('.phone');
-
-            button.classList.add('is-opening');
-
-            phone.classList.add('page-exit');
-
-
-            setTimeout(function () {
-
-                window.location.href = './search.html';
-
-            }, 220);
-
-
-            return;
-
-        }
-
-
-        showToast(
-
-            tabs[tab] + ' - Trang chưa xây dựng'
-
-        );
 
     });
 
